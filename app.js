@@ -31,4 +31,12 @@ const sections=[['cases','cases'],['about','about'],['contact','contact']];
 function updateNav(){let active='home';for(const [id,key] of sections){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.35)active=key}document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===active;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',updateNav,{passive:true});updateNav();
 }
+
+const documentCount=document.querySelector('#document-count');
+if(documentCount){
+ const formatHours=value=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(value)+' ч.';
+ const updateSavings=()=>{const count=Number(documentCount.value);document.querySelector('#count-value').textContent=String(count);document.querySelector('#hours-before').textContent=formatHours(count*20/60);document.querySelector('#hours-after').textContent=formatHours(count*2/60);document.querySelector('#hours-saved').textContent=formatHours(count*18/60)};
+ documentCount.addEventListener('input',updateSavings);updateSavings();
+}
+
 })();
